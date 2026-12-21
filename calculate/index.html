@@ -257,7 +257,6 @@
         const displayValue = document.getElementById('displayValue');
         const expressionEl = document.getElementById('expression');
 
-        // URL param support like the main site
         const params = new URLSearchParams(window.location.search);
         const friend = params.get('friend');
         if (friend) {
@@ -272,11 +271,11 @@
         let justEvaluated = false;
 
         const roasts = [
-            "that's not even a number, asshat.",
+            "wow, so much calculating...",
             "divided by zero? seriously?",
-            "you broke math. congrats.",
-            "error. much like your decisions.",
-            "the calculator is judging you.",
+            "you broke the damn thing!",
+            "everyone knows it don't work.",
+            "really?",
             "bro what did you just do",
         ];
 
@@ -291,8 +290,7 @@
         }
 
         function formatNumber(num) {
-            if (isNaN(num) || !isFinite(num)) return null;
-            // Trim floating point jank
+            if (isNaN(num) || !isFinite(num)) return null
             let str = parseFloat(num.toPrecision(12)).toString();
             return str;
         }
@@ -332,7 +330,6 @@
             const opSymbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
 
             if (operator && !waitingForOperand && !justEvaluated) {
-                // Chain operators
                 const result = evaluate();
                 if (result === null) return;
                 previousValue = result;
@@ -426,7 +423,6 @@
             updateDisplay(currentValue);
         }
 
-        // Button clicks
         document.querySelectorAll('.btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const action = btn.dataset.action;
@@ -442,9 +438,7 @@
                     case 'percent': handlePercent(); break;
                 }
             });
-        });
-
-        // Keyboard support
+        
         document.addEventListener('keydown', (e) => {
             if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
             else if (e.key === '.') handleDecimal();
