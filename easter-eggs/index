@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easter Eggs - Look it up, asshat</title>
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff;
+            color: #222;
+        }
+
+        #menuButton {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 26px;
+            cursor: pointer;
+            z-index: 1005;
+            color: #333;
+        }
+
+        #menu {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 220px;
+            height: 100%;
+            background: #fff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+            padding-top: 80px;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        #menu a:hover {
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 90vw;
+            margin: 80px auto 40px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .egg {
+            padding: 20px 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .egg h2 {
+            font-size: 1.3rem;
+            margin: 0 0 12px;
+        }
+
+        .egg p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 7px 0;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 40px 0;
+            color: #444;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="menuButton">☰</div>
+
+    <div id="menu">
+        <a href="/">Home</a>
+        <a href="/info/">Info</a>
+        <a href="/translate/">Translate it, asshat</a>
+        <a href="/calculate/">Calculate it, asshat</a>
+        <a href="/convert/">Convert it, asshat</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Easter Eggs</h1>
+
+        <p class="subtitle">
+            You've found this one. Here's the complete collection.
+        </p>
+
+        <div class="egg">
+    <h2>1. The Easter Egg Archive</h2>
+    <p><strong>Description:</strong> A hidden page containing a complete collection of the website's Easter eggs.</p>
+    <p><strong>How to activate:</strong> Type "easter egg" on your keyboard anywhere on the main page, outside the search bar.</p>
+</div>
+
+<div class="egg">
+    <h2>2. The Konami Code</h2>
+    <p><strong>Description:</strong> Unlocks a secret page where you can enter a friend's name and generate a personalized link. When they visit, the homepage greets them by name.</p>
+    <p><strong>How to activate:</strong> Enter the Konami Code on the main page.</p>
+</div>
+
+<div class="egg">
+    <h2>3. You're Already Here</h2>
+    <p><strong>Description:</strong> Changes the homepage title to "you're already on the website, asshat."</p>
+    <p><strong>How to activate:</strong> Search for "Look it up, asshat" in the homepage search bar.</p>
+</div>
+
+<div class="egg">
+    <h2>4. Divide by Zero</h2>
+    <p><strong>Description:</strong> Dividing by zero triggers a series of random messages, including jokes about breaking mathematics.</p>
+    <p><strong>How to activate:</strong> Try dividing by zero in the calculator.</p>
+</div>
+
+<div class="egg">
+    <h2>5. The 404 Experience</h2>
+    <p><strong>Description:</strong> A custom error page inspired by the No Signal meme. Clicking anywhere on the page starts playing music.</p>
+    <p><strong>How to activate:</strong> Visit a nonexistent page on the website and click anywhere.</p>
+</div>
+
+<div class="egg">
+    <h2>6. You Cannot Win</h2>
+    <p><strong>Description:</strong> An offline Snake game with an unfortunate design flaw: filling the entire board causes the game to crash instead of giving you a victory screen.</p>
+    <p><strong>How to activate:</strong> Lose your internet connection, open the offline game, and attempt to fill the entire board.</p>
+</div>
+
+<div class="egg">
+    <h2>7. Dream Mode</h2>
+    <p><strong>Description:</strong> After five minutes of inactivity, the homepage fades to black, plays a sleepy tune, and displays a hidden animation. Interacting with the page wakes it up.</p>
+    <p><strong>How to activate:</strong> Leave the homepage untouched for five minutes.</p>
+</div>
+
+<div class="egg">
+    <h2>8. The Smoot</h2>
+    <p><strong>Description:</strong> A rather unusual unit of distance named after an MIT measurement tradition.</p>
+    <p><strong>How to activate:</strong> Open the distance converter and look through its available units.</p>
+</div>
+        <a class="back" href="/">← Back to homepage</a>
+
+    </div>
+
+    <script>
+        const menu = document.getElementById("menu");
+        const menuButton = document.getElementById("menuButton");
+
+        menuButton.onclick = () => {
+            menu.style.left =
+                menu.style.left === "0px" ? "-260px" : "0px";
+        };
+    </script>
+
+</body>
+</html>
