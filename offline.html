@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Look it up, asshat (offline)</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta name="color-scheme" content="dark">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 40px;
+            background-color: #000;
+            color: #eee;
+        }
+        .spacer { height: 40px; }
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            margin: 0 20px 12px;
+            text-align: center;
+        }
+        .sub {
+            margin: 0 20px 28px;
+            color: #999;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* same pill look as the search bar, but dark */
+        .pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 400px;
+            max-width: 90vw;
+            box-sizing: border-box;
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 6px 10px;
+            background-color: #121212;
+            box-shadow: 0 1px 6px rgba(255,255,255,.14);
+        }
+        .pill span { padding: 8px 10px; font-size: 1.1rem; }
+        .pill b { color: #fff; }
+
+        .board {
+            margin-top: 20px;
+            width: 400px;
+            max-width: 90vw;
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #121212;
+            box-shadow: 0 1px 6px rgba(255,255,255,.14);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            background: #000;
+            touch-action: none;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 34px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            color: #eee;
+            background: #121212;
+            border: 1px solid #333;
+            border-radius: 24px;
+            box-shadow: 0 1px 6px rgba(255,255,255,.14);
+            cursor: pointer;
+        }
+        button:hover { background: #1e1e1e; }
+        button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+        .hint { margin-top: 18px; color: #777; font-size: .95rem; text-align: center; padding: 0 20px; }
+    </style>
+</head>
+<body>
+    <div class="spacer"></div>
+    <h1>Well, I'll be damned. The internet crashed.</h1>
+    <p class="sub">At least you can play Snake.</p>
+
+    <div class="pill">
+        <span>Score: <b id="score">0</b></span>
+        <span>Best: <b id="best">0</b></span>
+    </div>
+
+    <div class="board">
+        <canvas id="game" width="400" height="400"></canvas>
+    </div>
+
+    <button id="startBtn" type="button">START GAME</button>
+    <p class="hint">Arrow keys or WASD to move. Swipe on phones. Space or Enter to start.</p>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+        const scoreEl = document.getElementById("score");
+        const bestEl = document.getElementById("best");
+        const startBtn = document.getElementById("startBtn");
+
+        const size = 20;
+        const cells = canvas.width / size;
+        let snake, food, direction, queue, score, gameLoop, running, over;
+        let best = 0;
+
+        try { best = parseInt(localStorage.getItem("snakeBest"), 10) || 0; } catch (e) {}
+        bestEl.textContent = best;
+
+        function placeFood() {
+            let spot;
+            do {
+                spot = {
+                    x: Math.floor(Math.random() * cells) * size,
+                    y: Math.floor(Math.random() * cells) * size
+                };
+            } while (snake.some(p => p.x === spot.x && p.y === spot.y));
+            food = spot;
+        }
+
+        function resetGame() {
+            snake = [{ x: 200, y: 200 }];
+            direction = { x: size, y: 0 };
+            queue = [];
+            score = 0;
+            running = false;
+            over = false;
+            scoreEl.textContent = score;
+            placeFood();
+            draw();
+        }
+
+        function startGame() {
+            clearInterval(gameLoop);
+            resetGame();
+            running = true;
+            startBtn.textContent = "RESTART";
+            gameLoop = setInterval(update, 120);
+        }
+
+        function centerText(text, y, px, color) {
+            ctx.fillStyle = color;
+            ctx.font = px + "px Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(text, canvas.width / 2, y);
+        }
+
+        function draw() {
+            ctx.fillStyle = "#000";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#fff";
+            snake.forEach((part, i) => {
+                ctx.globalAlpha = i === 0 ? 1 : 0.8;
+                ctx.fillRect(part.x, part.y, size - 2, size - 2);
+            });
+            ctx.globalAlpha = 1;
+
+            ctx.fillStyle = "#e5383b";
+            ctx.fillRect(food.x, food.y, size - 2, size - 2);
+
+            if (over) {
+                ctx.fillStyle = "rgba(0,0,0,.7)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                centerText("Game over, asshat.", 185, 32, "#fff");
+                centerText("Score: " + score, 225, 22, "#bbb");
+            } else if (!running) {
+                centerText("Press START", 205, 26, "#777");
+            }
+        }
+
+        function update() {
+            if (queue.length) direction = queue.shift();
+
+            const head = {
+                x: snake[0].x + direction.x,
+                y: snake[0].y + direction.y
+            };
+
+            const ate = head.x === food.x && head.y === food.y;
+            // the tail moves away this tick unless we eat, so it's safe to ignore
+            const body = ate ? snake : snake.slice(0, -1);
+
+            if (
+                head.x < 0 || head.x >= canvas.width ||
+                head.y < 0 || head.y >= canvas.height ||
+                body.some(p => p.x === head.x && p.y === head.y)
+            ) {
+                clearInterval(gameLoop);
+                running = false;
+                over = true;
+                if (score > best) {
+                    best = score;
+                    bestEl.textContent = best;
+                    try { localStorage.setItem("snakeBest", best); } catch (e) {}
+                }
+                draw();
+                return;
+            }
+
+            snake.unshift(head);
+
+            if (ate) {
+                score++;
+                scoreEl.textContent = score;
+                placeFood();
+            } else {
+                snake.pop();
+            }
+
+            draw();
+        }
+
+        function turn(next) {
+            if (!running) return;
+            const last = queue.length ? queue[queue.length - 1] : direction;
+            if (next.x === -last.x && next.y === -last.y) return;
+            if (next.x === last.x && next.y === last.y) return;
+            if (queue.length < 2) queue.push(next);
+        }
+
+        const dirs = {
+            arrowup: { x: 0, y: -size }, w: { x: 0, y: -size },
+            arrowdown: { x: 0, y: size }, s: { x: 0, y: size },
+            arrowleft: { x: -size, y: 0 }, a: { x: -size, y: 0 },
+            arrowright: { x: size, y: 0 }, d: { x: size, y: 0 }
+        };
+
+        document.addEventListener("keydown", event => {
+            const key = event.key.toLowerCase();
+
+            if ((key === " " || key === "enter") && !running) {
+                event.preventDefault();
+                startGame();
+                return;
+            }
+
+            const next = dirs[key];
+            if (!next) return;
+            event.preventDefault();
+            turn(next);
+        });
+
+        // swipe controls
+        let touchStart = null;
+        canvas.addEventListener("touchstart", e => {
+            const t = e.touches[0];
+            touchStart = { x: t.clientX, y: t.clientY };
+        }, { passive: true });
+
+        canvas.addEventListener("touchmove", e => {
+            if (!touchStart) return;
+            const t = e.touches[0];
+            const dx = t.clientX - touchStart.x;
+            const dy = t.clientY - touchStart.y;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+
+            if (Math.abs(dx) > Math.abs(dy)) {
+                turn(dx > 0 ? dirs.arrowright : dirs.arrowleft);
+            } else {
+                turn(dy > 0 ? dirs.arrowdown : dirs.arrowup);
+            }
+            touchStart = { x: t.clientX, y: t.clientY };
+        }, { passive: true });
+
+        canvas.addEventListener("touchend", () => { touchStart = null; });
+
+        startBtn.addEventListener("click", () => {
+            startGame();
+            startBtn.blur();
+        });
+
+        resetGame();
+    </script>
+</body>
+</html>
