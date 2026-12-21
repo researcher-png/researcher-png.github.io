@@ -1,3 +1,4 @@
+<!-- why are you here bro? get tf out of my code! -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -186,16 +187,6 @@
 
     <ul id="suggestions"></ul>
     </form>
-    <!--<div style="margin-top: 40px; text-align: center;">
-  <div style="display: inline-block; transform: scale(0.7); transform-origin: top center;">
-      <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-      <script type='text/javascript'>
-          kofiwidget2.init('Tip', '#000000', 'D1D41UR0B5');
-          kofiwidget2.draw();
-      </script>
-  </div>
-    </div> -->
-    <!-- DREAM MODE LAYERS -->
 <div id="dreamFade"></div>
 
 <div id="dreamGif">
@@ -287,7 +278,6 @@ searchInput.addEventListener("input", () => {
 
             const data = await res.json();
 
-            // Google autocomplete format
             const suggestions = Array.isArray(data) && Array.isArray(data[1])
                 ? data[1]
                 : [];
@@ -329,7 +319,6 @@ const gif = document.getElementById("dreamGif");
 const audio = document.getElementById("dreamAudio");
 const testBtn = document.getElementById("dreamTestBtn");
 
-// reset timer on ANY interaction
 function resetDreamTimer() {
     if (inDream) return;
 
@@ -337,34 +326,28 @@ function resetDreamTimer() {
     dreamTimer = setTimeout(startDream, 5 * 60 * 1000); // 5 min
 }
 
-// listen for activity
 ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach(evt => {
     document.addEventListener(evt, resetDreamTimer);
 });
 
 resetDreamTimer();
 
-// START DREAM MODE
 function startDream() {
     if (inDream) return;
     inDream = true;
 
-    // fade to black
     fade.classList.add("active");
 
-    // music starts during fade
     setTimeout(() => {
         audio.currentTime = 0;
         audio.play().catch(() => {});
     }, 500);
 
-    // gif appears after blackout
     setTimeout(() => {
         gif.classList.add("active");
     }, 2100);
 }
 
-// WAKE UP (instant snap back)
 function wakeUp() {
     if (!inDream) return;
 
@@ -379,7 +362,6 @@ function wakeUp() {
     resetDreamTimer();
 }
 
-// ANY interaction during dream = instant wake
 document.addEventListener("mousemove", wakeUp);
 document.addEventListener("keydown", wakeUp);
 document.addEventListener("mousedown", wakeUp);
@@ -388,7 +370,6 @@ document.addEventListener("touchstart", wakeUp);
     let secretInput = "";
 
 document.addEventListener("keydown", (e) => {
-    // Ignore typing inside search fields and other text inputs
     if (
         e.target.tagName === "INPUT" ||
         e.target.tagName === "TEXTAREA" ||
