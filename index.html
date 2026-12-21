@@ -169,6 +169,9 @@
     <a href="/translate/">Translate it, asshat</a>
     <a href="/calculate/">Calculate it, asshat</a>
     <a href="/convert/">Convert it, asshat</a>
+    <a href="/easter-eggs.html" id="eggLink" hidden>
+    Easter Eggs
+    </a>
 </div>
     <div class="spacer"></div>
     <h1>Look it up, asshat.</h1>
@@ -378,6 +381,29 @@ document.addEventListener("mousemove", wakeUp);
 document.addEventListener("keydown", wakeUp);
 document.addEventListener("mousedown", wakeUp);
 document.addEventListener("touchstart", wakeUp);
+
+    let secretInput = "";
+
+document.addEventListener("keydown", (e) => {
+    // Ignore typing inside search fields and other text inputs
+    if (
+        e.target.tagName === "INPUT" ||
+        e.target.tagName === "TEXTAREA" ||
+        e.target.isContentEditable
+    ) return;
+
+    if (e.key.length !== 1) return;
+
+    secretInput += e.key.toLowerCase();
+
+    // Keep only the last 11 characters
+    secretInput = secretInput.slice(-11);
+
+    if (secretInput === "easter egg") {
+        document.getElementById("eggLink").hidden = false;
+        secretInput = "";
+    }
+});
 
     </script>
 
