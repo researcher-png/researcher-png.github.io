@@ -290,7 +290,7 @@
         }
 
         function formatNumber(num) {
-            if (isNaN(num) || !isFinite(num)) return null
+            if (isNaN(num) || !isFinite(num)) return null;
             let str = parseFloat(num.toPrecision(12)).toString();
             return str;
         }
@@ -438,7 +438,7 @@
                     case 'percent': handlePercent(); break;
                 }
             });
-        
+        });
         document.addEventListener('keydown', (e) => {
             if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
             else if (e.key === '.') handleDecimal();
