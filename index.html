@@ -380,5 +380,14 @@ document.addEventListener("mousedown", wakeUp);
 document.addEventListener("touchstart", wakeUp);
 
     </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.error("Service Worker error:", error));
+    });
+}
+</script>
 </body>
 </html>
