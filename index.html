@@ -212,6 +212,7 @@
     <source src="eepy.mp3" type="audio/mpeg">
 </audio>
 
+    <script src="/friend.js"></script>
     <script>
         const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menuButton");
@@ -224,9 +225,13 @@ const input = form.querySelector("input[name='q']");
 const heading = document.querySelector("h1");
 
 const params = new URLSearchParams(window.location.search);
-const friend = params.get('friend');
+const friend = decodeName(params.get('f') || "");
 if (friend) {
-    heading.textContent = `Look it up, ${decodeURIComponent(friend)}.`;
+    isCleanName(friend)
+        .then(clean => {
+            if (clean) heading.textContent = `Look it up, ${friend}.`;
+        })
+        .catch(err => console.log("Name check error:", err));
 }
 
 const triggers = [
@@ -273,7 +278,7 @@ document.addEventListener('keydown', (e) => {
 const suggestionBox = document.getElementById("suggestions");
 const loader = document.getElementById("loader");
 
-const LOADER_DELAY = 400; // ms to wait before the loader shows
+const LOADER_DELAY = 400;
 let timeout;
 let loaderTimer;
 let latestRequest = 0;
@@ -285,19 +290,18 @@ function hideLoader() {
 }
 
 function showLoaderIfSlow() {
-    // already counting down or already showing
     if (loaderTimer || !loader.hidden) return;
 
     loaderTimer = setTimeout(() => {
         loaderTimer = null;
-        suggestionBox.innerHTML = ""; // clear old suggestions so nothing overlaps
+        suggestionBox.innerHTML = "";
         loader.hidden = false;
     }, LOADER_DELAY);
 }
 
 searchInput.addEventListener("input", () => {
     clearTimeout(timeout);
-    const requestId = ++latestRequest; // makes older responses stale
+    const requestId = ++latestRequest;
 
     if (!searchInput.value.trim()) {
         hideLoader();
