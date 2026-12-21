@@ -364,13 +364,14 @@ let gifTimer;
 const fade = document.getElementById("dreamFade");
 const gif = document.getElementById("dreamGif");
 const audio = document.getElementById("dreamAudio");
+audio.volume = 0.6;
 const testBtn = document.getElementById("dreamTestBtn");
 
 function resetDreamTimer() {
     if (inDream) return;
 
     clearTimeout(dreamTimer);
-    dreamTimer = setTimeout(startDream, 5 * 60 * 1000); // 5 min
+    dreamTimer = setTimeout(startDream, 5 * 60 * 1000);
 }
 
 ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach(evt => {
