@@ -44,25 +44,27 @@
 </head>
 <body>
 <h1>Enter your friend's name:</h1>
-<input type="text" id="friendInput" placeholder="Friend's name">
+<input type="text" id="friendInput" placeholder="Friend's name" maxlength="20">
 <button onclick="generateLink()">Generate Link</button>
 <p id="linkOutput" style="color:red; font-weight:bold;"></p>
 
+<script src="/friend.js"></script>
 <script>
 async function generateLink() {
     const name = document.getElementById('friendInput').value.trim();
     const output = document.getElementById('linkOutput');
     output.textContent = '';
     if (!name) return alert('Please enter a name!');
+    if (!isValidName(name)) {
+        output.textContent = '⚠ Names can only use letters, spaces, apostrophes, periods and hyphens (20 max).';
+        return;
+    }
 
     try {
-        const response = await fetch(`https://www.purgomalum.com/service/containsprofanity?text=${encodeURIComponent(name)}`);
-        const isProfane = await response.text(); // "true" or "false"
-
-        if (isProfane === "true") {
+        if (!(await isCleanName(name))) {
             output.textContent = '⚠ Offensive language detected, please choose another name.';
         } else {
-            const url = `${window.location.origin}/?friend=${encodeURIComponent(name)}`;
+            const url = `${window.location.origin}/?f=${encodeName(name)}`;
             output.innerHTML = `Send this link to your friend: <a href="${url}" target="_blank">${url}</a>`;
         }
     } catch (err) {
