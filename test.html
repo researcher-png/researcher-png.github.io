@@ -3,396 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Look it up, asshat</title>
-    <link rel="icon" type="image/png" href="icon.png">
+    <meta name="robots" content="noindex">
+    <title>Test it, asshat</title>
     <style>
-        #suggestions {
-    transform: translateY(-25px);
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border: 1px solid #ddd;
-    border-top: none;
-    border-bottom: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: none;
-    z-index: 1;
-}
-
-#suggestions li {
-    padding: 10px;
-    cursor: pointer;
-}
-
-#suggestions li:hover {
-    background: #f2f2f2;
-}
-        #menuButton {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    font-size: 26px;
-    cursor: pointer;
-    z-index: 1005;
-    color: #333;
-}
-
-#menu {
-    position: fixed;
-    top: 0;
-    left: -260px;
-    width: 220px;
-    height: 100%;
-    background: #fff;
-    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
-    padding-top: 80px;
-    transition: 0.3s;
-    z-index: 1000;
-}
-
-#menu a {
-    display: block;
-    padding: 15px 20px;
-    text-decoration: none;
-    color: #333;
-    font-size: 1rem;
-    z-index: 1001;
-}
-
-#menu a:hover {
-    background: #f2f2f2;
-    z-index: 1002;
-}
-        body {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: center;
-            height: 100vh;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #fff;
-        }
-        h1 {
-            font-size: 4rem;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        form {
-            display: flex;
-            align-items: center;
-            width: 500px;
-            max-width: 90vw;
-            border: 1px solid #dcdcdc;
-            border-radius: 24px;
-            padding: 6px 10px;
-            box-shadow: 0 1px 6px rgba(32,33,36,.28);
-            background-color: #fff;
-            z-index: 10;
-        }
-        input[type="search"] {
-            flex: 1;
-            border: none;
-            outline: none;
-            font-size: 1.2rem;
-            padding: 10px;
-            z-index: 10;
-        }
-        button {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-        }
-        button img {
-            width: 24px;
-            height: 24px;
-        }
-        button:hover img {
-            opacity: 0.8;
-        }
-        input[type="search"]::-webkit-search-decoration,
-        input[type="search"]::-webkit-search-cancel-button,
-        input[type="search"]::-webkit-search-results-button,
-        input[type="search"]::-webkit-search-results-decoration {
-            display: none;
-        }
-        .spacer {
-    height: 40px;
-        }
-        #dreamFade {
-    position: fixed;
-    inset: 0;
-    background: black;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 2s ease;
-    z-index: 9998;
-}
-
-#dreamFade.active {
-    opacity: 1;
-}
-
-#dreamGif {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: black;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 1.5s ease;
-    z-index: 9999;
-}
-
-#dreamGif.active {
-    opacity: 1;
-}
-
-#dreamGif img {
-    max-width: 80%;
-    max-height: 80%;
-}
+        body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; font-family: Arial, sans-serif; }
+        #app { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+        #app[hidden] { display: none; }
+        #lock { margin: auto; padding: 16px; text-align: center; }
+        #message { max-width: 90vw; word-break: break-all; }
+        iframe { flex: 1; border: 0; width: 100%; }
+        #panel { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-top: 2px solid #333; background: #f2f2f2; }
+        button { padding: 8px 10px; cursor: pointer; }
     </style>
 </head>
 <body>
-    <div id="menuButton">☰</div>
-
-<div id="menu">
-    <a href="/info/">Info</a>
-    <a href="/translate/">Translate it, asshat</a>
-    <a href="/calculate/">Calculate it, asshat</a>
-    <a href="/convert/">Convert it, asshat</a>
-</div>
-    <div class="spacer"></div>
-    <h1>Look it up, asshat.</h1>
-    <form action="https://www.google.com/search" method="get" autocomplete="off" style="position: relative;">
-    <input type="search" name="q" autocomplete="off" placeholder="Search Online...">
-    <button type="submit">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Magnifying_glass_icon.svg" alt="Search">
-    </button>
-
-    <ul id="suggestions"></ul>
+    <form id="lock">
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Unlock</button>
+        <p id="message"></p>
     </form>
-    <!--<div style="margin-top: 40px; text-align: center;">
-  <div style="display: inline-block; transform: scale(0.7); transform-origin: top center;">
-      <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-      <script type='text/javascript'>
-          kofiwidget2.init('Tip', '#000000', 'D1D41UR0B5');
-          kofiwidget2.draw();
-      </script>
-  </div>
-    </div> -->
-    <!-- DREAM MODE LAYERS -->
-<div id="dreamFade"></div>
 
-<div id="dreamGif">
-    <img src="eepy.gif" alt="dream gif">
-</div>
+    <div id="app" hidden>
+    <iframe id="site" allow="autoplay" title="index.html"></iframe>
 
-<audio id="dreamAudio" loop>
-    <source src="eepy.mp3" type="audio/mpeg">
-</audio>
+    <div id="panel">
+        <button data-test="dream">Dream mode</button>
+        <button data-test="wake">Wake up</button>
+        <button data-test="konami">Konami code</button>
+        <button data-test="egg">Easter egg link</button>
+        <button data-test="phrase">"Already on the website"</button>
+        <button data-test="friend">Friend name</button>
+        <button data-test="loader">Slow suggestions</button>
+        <button data-test="reload">Reset page</button>
+    </div>
+    </div>
 
-<!-- TEST BUTTON -->
-<button id="dreamTestBtn" style="
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 9999;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-">
-    Test Dream
-</button>
     <script>
-        const menu = document.getElementById("menu");
-const menuButton = document.getElementById("menuButton");
+        const site = document.getElementById("site");
 
-menuButton.onclick = () => {
-    menu.style.left = menu.style.left === "0px" ? "-260px" : "0px";
-};
-const form = document.querySelector("form");
-const input = form.querySelector("input[name='q']");
-const heading = document.querySelector("h1");
+        // SHA-256 hash of your password (not the password itself).
+        // Leave empty, open the page and type a password to get its hash.
+        const PASSWORD_HASH = "";
 
-const params = new URLSearchParams(window.location.search);
-const friend = params.get('friend');
-if (friend) {
-    heading.textContent = `Look it up, ${decodeURIComponent(friend)}.`;
-}
+        document.getElementById("lock").addEventListener("submit", async e => {
+            e.preventDefault();
+            const bytes = new TextEncoder().encode(document.getElementById("password").value);
+            const digest = await crypto.subtle.digest("SHA-256", bytes);
+            const hash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+            const message = document.getElementById("message");
 
-const triggers = [
-    "look it up asshat",
-    "lookitupasshat.com",
-    "look it up, asshat",
-    "lookitupasshat.com"
-];
-
-form.addEventListener("submit", (e) => {
-    const query = input.value.toLowerCase().trim();
-    const hostname = window.location.hostname.toLowerCase();
-
-    const isTrigger = triggers.some(trigger => query.includes(trigger) || query.includes(hostname));
-    if (isTrigger) {
-        e.preventDefault();
-        heading.textContent = "you're already on the website, asshat.";
-    }
-});
-
-const konamiCode = [38,38,40,40,37,39,37,39,66,65,13];
-let konamiIndex = 0;
-
-const beepSound = new Audio('/sounds/select.wav');
-const victorySound = new Audio('/sounds/victory.wav');
-
-document.addEventListener('keydown', (e) => {
-    if (e.keyCode === konamiCode[konamiIndex]) {
-        beepSound.currentTime = 0;
-        beepSound.play();
-        konamiIndex++;
-
-        if (konamiIndex === konamiCode.length) {
-            victorySound.play();
-            setTimeout(() => {
-                window.location.href = '/surprise/';
-            }, 800);
-        }
-    } else {
-        konamiIndex = 0;
-    }
-});
-        const searchInput = document.querySelector("input[name='q']");
-const suggestionBox = document.getElementById("suggestions");
-
-let timeout;
-
-searchInput.addEventListener("input", () => {
-    clearTimeout(timeout);
-
-    timeout = setTimeout(async () => {
-        const q = searchInput.value.trim();
-
-        if (!q) {
-            suggestionBox.innerHTML = "";
-            return;
-        }
-
-        try {
-            const res = await fetch(
-                "https://autocomplete-server-1tpu.onrender.com/suggest?q=" +
-                encodeURIComponent(q)
-            );
-
-            const data = await res.json();
-
-            // Google autocomplete format
-            const suggestions = Array.isArray(data) && Array.isArray(data[1])
-                ? data[1]
-                : [];
-
-            suggestionBox.innerHTML = "";
-            const spacer = document.createElement("li");
-spacer.textContent = "";
-spacer.style.height = "14px";
-spacer.style.pointerEvents = "none";
-spacer.style.cursor = "default";
-suggestionBox.appendChild(spacer);
-
-
-            for (const item of suggestions) {
-                if (!item) continue;
-
-                const li = document.createElement("li");
-                li.textContent = item;
-
-                li.onclick = () => {
-                    searchInput.value = item;
-                    suggestionBox.innerHTML = "";
-                };
-
-                suggestionBox.appendChild(li);
+            if (!PASSWORD_HASH) {
+                message.textContent = "Paste this into PASSWORD_HASH: " + hash;
+            } else if (hash === PASSWORD_HASH) {
+                e.target.remove();
+                document.getElementById("app").hidden = false;
+                site.src = "index.html";
+                checkForChanges();
+            } else {
+                message.textContent = "Wrong password, asshat.";
             }
+        });
 
-        } catch (err) {
-            console.log("Suggestion error:", err);
+        // press keys inside the site, as if typed on the page (not in the search bar)
+        function press(key, keyCode) {
+            const w = site.contentWindow;
+            w.document.body.dispatchEvent(
+                new w.KeyboardEvent("keydown", { key, keyCode, bubbles: true })
+            );
         }
 
-    }, 150);
-});
-        let dreamTimer;
-let inDream = false;
+        function type(text) {
+            const w = site.contentWindow;
+            const input = w.document.querySelector("input[name='q']");
+            input.value = text;
+            input.dispatchEvent(new w.Event("input", { bubbles: true }));
+        }
 
-const fade = document.getElementById("dreamFade");
-const gif = document.getElementById("dreamGif");
-const audio = document.getElementById("dreamAudio");
-const testBtn = document.getElementById("dreamTestBtn");
+        const tests = {
+            dream: () => site.contentWindow.startDream(),
+            wake: () => site.contentWindow.wakeUp(),
+            konami: () => {
+                const codes = [38,38,40,40,37,39,37,39,66,65,13];
+                codes.forEach((code, i) => setTimeout(() => press("x", code), i * 120));
+            },
+            egg: () => {
+                [..."easter egg"].forEach(letter => press(letter, 0));
+                site.contentDocument.getElementById("menu").style.left = "0px";
+            },
+            phrase: () => {
+                const doc = site.contentDocument;
+                doc.querySelector("input[name='q']").value = "look it up asshat";
+                doc.querySelector("form").requestSubmit();
+            },
+            friend: () => {
+                const name = prompt("Friend's name?", "Dave");
+                if (name) site.src = "index.html?friend=" + encodeURIComponent(name);
+            },
+            loader: () => {
+                const w = site.contentWindow;
+                const realFetch = w.fetch;
+                // fake a 3 second server delay, once
+                w.fetch = (...args) => {
+                    w.fetch = realFetch;
+                    return new Promise(done => setTimeout(done, 3000))
+                        .then(() => new w.Response('["test",["first fake result","second fake result"]]'));
+                };
+                type("test");
+            },
+            reload: () => { site.src = "index.html"; }
+        };
 
-// reset timer on ANY interaction
-function resetDreamTimer() {
-    if (inDream) return;
+        document.getElementById("panel").addEventListener("click", e => {
+            const test = tests[e.target.dataset.test];
+            if (test) test();
+        });
 
-    clearTimeout(dreamTimer);
-    dreamTimer = setTimeout(startDream, 5 * 60 * 1000); // 5 min
-}
-
-// listen for activity
-["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach(evt => {
-    document.addEventListener(evt, resetDreamTimer);
-});
-
-resetDreamTimer();
-
-// START DREAM MODE
-function startDream() {
-    if (inDream) return;
-    inDream = true;
-
-    // fade to black
-    fade.classList.add("active");
-
-    // music starts during fade
-    setTimeout(() => {
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-    }, 500);
-
-    // gif appears after blackout
-    setTimeout(() => {
-        gif.classList.add("active");
-    }, 2100);
-}
-
-// WAKE UP (instant snap back)
-function wakeUp() {
-    if (!inDream) return;
-
-    inDream = false;
-
-    fade.classList.remove("active");
-    gif.classList.remove("active");
-
-    audio.pause();
-    audio.currentTime = 0;
-
-    resetDreamTimer();
-}
-
-// ANY interaction during dream = instant wake
-document.addEventListener("mousemove", wakeUp);
-document.addEventListener("keydown", wakeUp);
-document.addEventListener("mousedown", wakeUp);
-document.addEventListener("touchstart", wakeUp);
-
-// TEST BUTTON
-testBtn.addEventListener("click", startDream);
+        // reload the site whenever index.html changes
+        let lastVersion;
+        async function checkForChanges() {
+            try {
+                const res = await fetch("index.html", { cache: "no-store" });
+                if (res.ok) {
+                    const text = await res.text();
+                    if (lastVersion !== undefined && text !== lastVersion) {
+                        site.contentWindow.location.reload();
+                    }
+                    lastVersion = text;
+                }
+            } catch (err) {
+                console.log("Couldn't check index.html:", err);
+            }
+            setTimeout(checkForChanges, 2000);
+        }
     </script>
 </body>
 </html>
