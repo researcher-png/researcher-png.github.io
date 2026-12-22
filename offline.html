@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Look it up, asshat (offline)</title>
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="/icon.png">
     <meta name="color-scheme" content="dark">
     <style>
         body {
@@ -19,20 +19,29 @@
             background-color: #000;
             color: #eee;
         }
-        .spacer { height: 40px; }
+        .spacer { height: 30px; }
         h1 {
+            width: 500px;
+            max-width: 90vw;
+            margin: 0 0 16px;
             font-size: clamp(2rem, 6vw, 3.4rem);
-            margin: 0 20px 12px;
             text-align: center;
         }
+        h1 img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
         .sub {
-            margin: 0 20px 28px;
-            color: #999;
-            font-size: 1.1rem;
+            width: 400px;
+            max-width: 90vw;
+            margin: 0 0 24px;
+            color: #fff;
+            font-size: 1.35rem;
+            line-height: 1.5;
             text-align: center;
         }
 
-        /* same pill look as the search bar, but dark */
         .pill {
             display: flex;
             align-items: center;
@@ -89,8 +98,8 @@
 </head>
 <body>
     <div class="spacer"></div>
-    <h1>Well, I'll be damned. The internet crashed.</h1>
-    <p class="sub">At least you can play Snake.</p>
+    <h1><img src="/banneroffline.png" alt=""></h1>
+    <p class="sub">Well, I'll be damned, your internet crashed. It's okay though, you can play Snake.</p>
 
     <div class="pill">
         <span>Score: <b id="score">0</b></span>
@@ -119,6 +128,34 @@
         try { best = parseInt(localStorage.getItem("snakeBest"), 10) || 0; } catch (e) {}
         bestEl.textContent = best;
 
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = AudioCtx ? new AudioCtx() : null;
+        const sounds = {};
+
+        async function loadSound(name) {
+            if (!audioCtx) return;
+            try {
+                const res = await fetch("/sounds/" + name + ".wav");
+                if (!res.ok) return;
+                sounds[name] = await audioCtx.decodeAudioData(await res.arrayBuffer());
+            } catch (e) {}
+        }
+
+        function playSound(name) {
+            if (!sounds[name]) return;
+            const source = audioCtx.createBufferSource();
+            source.buffer = sounds[name];
+            source.connect(audioCtx.destination);
+            source.start();
+        }
+
+        function unlockAudio() {
+            if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        }
+
+        loadSound("select");
+        loadSound("lose");
+
         function placeFood() {
             let spot;
             do {
@@ -143,6 +180,7 @@
         }
 
         function startGame() {
+            unlockAudio();
             clearInterval(gameLoop);
             resetGame();
             running = true;
@@ -190,7 +228,6 @@
             };
 
             const ate = head.x === food.x && head.y === food.y;
-            // the tail moves away this tick unless we eat, so it's safe to ignore
             const body = ate ? snake : snake.slice(0, -1);
 
             if (
@@ -201,6 +238,7 @@
                 clearInterval(gameLoop);
                 running = false;
                 over = true;
+                playSound("lose");
                 if (score > best) {
                     best = score;
                     bestEl.textContent = best;
@@ -228,7 +266,10 @@
             const last = queue.length ? queue[queue.length - 1] : direction;
             if (next.x === -last.x && next.y === -last.y) return;
             if (next.x === last.x && next.y === last.y) return;
-            if (queue.length < 2) queue.push(next);
+            if (queue.length < 2) {
+                queue.push(next);
+                playSound("select");
+            }
         }
 
         const dirs = {
@@ -253,7 +294,6 @@
             turn(next);
         });
 
-        // swipe controls
         let touchStart = null;
         canvas.addEventListener("touchstart", e => {
             const t = e.touches[0];
