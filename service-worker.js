@@ -1,4 +1,4 @@
-const CACHE_NAME = "snake-offline-v2";
+const CACHE_NAME = "snake-offline-v3";
 const OFFLINE_PAGE = new URL("./offline.html", self.registration.scope).href;
 const ASSETS = ["./banneroffline.png", "./icon.png", "./sounds/select.wav", "./sounds/lose.wav"]
     .map(path => new URL(path, self.registration.scope).href);
