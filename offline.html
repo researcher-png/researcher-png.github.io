@@ -37,7 +37,7 @@
             max-width: 90vw;
             margin: 0 0 24px;
             color: #999;
-            font-size: 1.05rem;
+            font-size: 1.35rem;
             line-height: 1.5;
             text-align: center;
         }
@@ -141,11 +141,15 @@
             } catch (e) {}
         }
 
-        function playSound(name) {
+        function playSound(name, volume = 1, rate = 1) {
             if (!sounds[name]) return;
             const source = audioCtx.createBufferSource();
             source.buffer = sounds[name];
-            source.connect(audioCtx.destination);
+            const gain = audioCtx.createGain();
+            source.playbackRate.value = rate;
+            gain.gain.value = volume;
+            source.connect(gain);
+            gain.connect(audioCtx.destination);
             source.start();
         }
 
@@ -252,6 +256,7 @@
 
             if (ate) {
                 score++;
+                playSound("select", 0.3, 1.5);
                 scoreEl.textContent = score;
                 placeFood();
             } else {
@@ -268,7 +273,7 @@
             if (next.x === last.x && next.y === last.y) return;
             if (queue.length < 2) {
                 queue.push(next);
-                playSound("select");
+                playSound("select", 0.3);
             }
         }
 
